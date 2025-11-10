@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Тепловые двигатели — конспект-урок</title>
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night:"#0b1220", space:"#0f172a", neon:"#22d3ee"
+          },
+          boxShadow:{
+            neon:"0 0 22px rgba(34,211,238,.35)",
+            neonStrong:"0 0 36px rgba(34,211,238,.55)"
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- MathJax -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    html { scroll-behavior:smooth; }
+    .card { /* общий стиль карточек */
+      background: rgba(15,23,42,.7);
+      backdrop-filter: blur(6px);
+      border-radius: 16px;
+      border: 1px solid rgba(34,211,238,.22);
+      box-shadow: 0 0 22px rgba(34,211,238,.25);
+    }
+    .title-line::after{
+      content:"";
+      display:block;height:2px;margin-top:.5rem;
+      background: linear-gradient(90deg, rgba(34,211,238,0), rgba(34,211,238,.85), rgba(34,211,238,0));
+      box-shadow: 0 0 16px rgba(34,211,238,.5);
+    }
+    /* плейсхолдер, если src пуст */
+    img:not([src]), img[src=""]{
+      background: repeating-linear-gradient(45deg,#0b1220,#0b1220 10px,#0e1a2b 10px,#0e1a2b 20px);
+      outline: 1px dashed rgba(34,211,238,.35);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-b from-night via-space to-night text-slate-100">
+  <!-- Шапка -->
+  <header class="sticky top-0 z-30 bg-night/70 backdrop-blur border-b border-cyan-500/20">
+    <div class="mx-auto max-w-7xl px-4 py-3 flex items-center gap-4">
+      <div class="w-2 h-2 rounded-full bg-neon shadow-neonStrong"></div>
+      <h1 class="text-xl sm:text-2xl font-semibold tracking-wide text-cyan-100">Тепловые двигатели</h1>
+      <nav class="ml-auto hidden md:flex gap-4 text-cyan-200/90">
+        <a href="#principle" class="hover:text-neon">Принцип</a>
+        <a href="#types" class="hover:text-neon">Виды</a>
+        <a href="#ice4" class="hover:text-neon">Четырёхтактный ДВС</a>
+        <a href="#turbine" class="hover:text-neon">Паровая турбина</a>
+        <a href="#videos" class="hover:text-neon">Видео</a>
+        <a href="#quiz" class="hover:text-neon">Контроль</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8">
+    <!-- Титул -->
+    <section class="card p-6 sm:p-8 mb-8 shadow-neonStrong">
+      <h2 class="text-2xl sm:text-3xl font-bold text-cyan-100 title-line">Конспект-урок</h2>
+      <p class="mt-4 text-slate-300">
+        Учитель физики: <span class="text-neon font-medium">Кунгозин Даулет Багдашұлы</span>.
+        Тема: <span class="text-cyan-200">Тепловые двигатели</span>
+      </p>
+      <div class="mt-6 grid sm:grid-cols-2 gap-4">
+        <figure class="card p-3">
+          <figcaption class="text-sm text-slate-400 mb-2">Рис. 58. Принципиальная схема</figcaption>
+          <img src="Рис.58.JPG" alt="Принципиальная схема теплового двигателя"
+               class="w-full h-[260px] object-contain rounded-lg" />
+        </figure>
+        <figure class="card p-3">
+          <figcaption class="text-sm text-slate-400 mb-2">Рис. 59. Поршневой ДВС</figcaption>
+          <img src="Рис.59.JPG" alt="Поршневой двигатель внутреннего сгорания"
+               class="w-full h-[260px] object-contain rounded-lg" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- I. Принцип -->
+    <section id="principle" class="card p-6 sm:p-8 mb-8">
+      <h3 class="text-xl sm:text-2xl font-semibold text-cyan-100 title-line">I. Тепловой двигатель и принцип действия</h3>
+      <p class="mt-4 text-slate-300">
+        Тепловой двигатель — устройство, в котором часть теплоты, полученной рабочим телом от
+        нагревателя, превращается в механическую работу, а оставшаяся теплота передаётся холодильнику.
+      </p>
+      <div class="mt-4 p-4 rounded-xl bg-night/60 border border-cyan-500/20">
+        Формула КПД: \( \eta = \dfrac{A_{\text{полезн}}}{Q_{\text{подвед}}} = 1 - \dfrac{Q_{\text{отв}}}{Q_{\text{подвед}}} \).
+      </div>
+    </section>
+
+    <!-- II. Виды -->
+    <section id="types" class="card p-6 sm:p-8 mb-8">
+      <h3 class="text-xl sm:text-2xl font-semibold text-cyan-100 title-line">II. Виды тепловых двигателей</h3>
+      <ul class="mt-4 grid md:grid-cols-2 gap-2 list-disc list-inside text-slate-200">
+        <li>Поршневые двигатели внутреннего сгорания (бензиновые, дизельные).</li>
+        <li>Газовые и паровые турбинные установки.</li>
+        <li>Двигатели внешнего и внутреннего сгорания (по месту подвода теплоты).</li>
+      </ul>
+
+      <div class="mt-6 grid sm:grid-cols-2 gap-4">
+        <figure class="card p-3">
+          <figcaption class="text-sm text-slate-400 mb-2">Рис. 60. Турбинный двигатель</figcaption>
+          <img src="Рис.60.JPG" alt="Турбинный двигатель"
+               class="w-full h-[260px] object-contain rounded-lg" />
+        </figure>
+        <figure class="card p-3">
+          <figcaption class="text-sm text-slate-400 mb-2">Рис. 63. Четырёхцилиндровый ДВС</figcaption>
+          <img src="Рис.63.JPG" alt="Схема четырёхцилиндрового ДВС"
+               class="w-full h-[260px] object-contain rounded-lg" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- III–IV. Четырёхтактный ДВС -->
+    <section id="ice4" class="card p-6 sm:p-8 mb-8">
+      <h3 class="text-xl sm:text-2xl font-semibold text-cyan-100 title-line">III–IV. Четырёхтактный бензиновый двигатель</h3>
+
+      <div class="mt-4 grid lg:grid-cols-2 gap-6 items-start">
+        <div>
+          <p class="text-slate-300">
+            Основные узлы: цилиндр, поршень с кольцами, шатун, коленчатый вал, впускной и выпускной клапаны,
+            свеча зажигания, распределительный вал.
+          </p>
+          <ol class="mt-4 space-y-3 text-slate-200">
+            <li><span class="text-neon font-semibold">1) Впуск.</span> Впускной клапан открыт, поршень идёт вниз, засасывается горючая смесь.</li>
+            <li><span class="text-neон font-semibold">2) Сжатие.</span> Клапаны закрыты, поршень идёт вверх, смесь нагревается и сжимается.</li>
+            <li><span class="text-neон font-semibold">3) Рабочий ход.</span> Искра воспламеняет смесь; газы расширяются, выполняя работу над поршнем.</li>
+            <li><span class="text-neон font-semibold">4) Выпуск.</span> Открывается выпускной клапан, поршень выталкивает отработанные газы.</li>
+          </ol>
+        </div>
+
+        <figure class="card p-3">
+          <figcaption class="text-sm text-slate-400 mb-2">Рис. 61. Устройство ДВС</figcaption>
+          <img src="Рис.61.JPG" alt="Устройство бензинового двигателя"
+               class="w-full h-[300px] object-contain rounded-lg" />
+        </figure>
+      </div>
+
+      <div class="mt-6 grid sm:grid-cols-4 gap-4">
+        <figure class="card p-3">
+          <figcaption class="text-xs text-slate-400 mb-2">а) Впуск</figcaption>
+          <img src="Рис.62.JPG" alt="Такты ДВС"
+               class="w-full h-[160px] object-contain rounded-lg" />
+        </figure>
+        <figure class="card p-3">
+          <figcaption class="text-xs text-slate-400 mb-2">б) Сжатие</figcaption>
+          <img src="Рис.62.JPG" alt="Такты ДВС — сжатие"
+               class="w-full h-[160px] object-contain rounded-lg" />
+        </figure>
+        <figure class="card p-3">
+          <figcaption class="text-xs text-slate-400 mb-2">в) Рабочий ход</figcaption>
+          <img src="Рис.62.JPG" alt="Такты ДВС — рабочий ход"
+               class="w-full h-[160px] object-contain rounded-lg" />
+        </figure>
+        <figure class="card p-3">
+          <figcaption class="text-xs text-slate-400 mb-2">г) Выпуск</figcaption>
+          <img src="Рис.62.JPG" alt="Такты ДВС — выпуск"
+               class="w-full h-[160px] object-contain rounded-lg" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- V. Паровые турбины -->
+    <section id="turbine" class="card p-6 sm:p-8 mb-8">
+      <h3 class="text-xl sm:text-2xl font-semibold text-cyan-100 title-line">V. Паровые турбины</h3>
+      <p class="mt-4 text-slate-300">
+        Перегретый пар расширяется в соплах соплового аппарата, превращая энергию давления в кинетическую.
+        Струя пара действует на рабочие лопатки ротора — вал совершает механическую работу и вращает генератор.
+      </p>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <figure class="card p-3">
+          <figcaption class="text-sm text-slate-400 mb-2">Рис. 64а. Устройство паровой турбины</figcaption>
+          <img src="Рис.64.JPG" alt="Устройство паровой турбины"
+               class="w-full h-[260px] object-contain rounded-lg" />
+        </figure>
+        <figure class="card p-3">
+          <figcaption class="text-sm text-slate-400 mb-2">Рис. 64б. Турбина и ротор генератора</figcaption>
+          <img src="Рис.64.JPG" alt="Турбина приводит во вращение ротор генератора"
+               class="w-full h-[260px] object-contain rounded-lg" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Видео -->
+    <section id="videos" class="card p-6 sm:p-8 mb-8">
+      <h3 class="text-xl sm:text-2xl font-semibold text-cyan-100 title-line">Видео: принципы работы тепловых двигателей</h3>
+      <div class="mt-4 grid md:grid-cols-2 gap-6">
+        <div class="p-3 rounded-xl bg-night/60 border border-cyan-500/20">
+          <video class="w-full rounded-lg shadow-neon" controls preload="metadata" src="1.mp4">
+            Ваш браузер не поддерживает видео.
+          </video>
+          <p class="mt-2 text-sm text-slate-300">Видео 1. Основы и схема тепловой машины.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-night/60 border border-cyan-500/20">
+          <video class="w-full rounded-lg shadow-neon" controls preload="metadata" src="2.mp4">
+            Ваш браузер не поддерживает видео.
+          </video>
+          <p class="mt-2 text-sm text-slate-300">Видео 2. Цикл ДВС и паровые турбины.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контрольные вопросы с кнопками-ответами -->
+    <section id="quiz" class="card p-6 sm:p-8 mb-8">
+      <h3 class="text-xl sm:text-2xl font-semibold text-cyan-100 title-line">Контрольные вопросы</h3>
+
+      <ol class="mt-4 space-y-6 text-slate-100">
+        <li>
+          <div class="text-slate-200">1) Что такое тепловой двигатель? Какие виды двигателей вам известны?</div>
+          <button class="mt-2 px-4 py-2 rounded-xl border border-cyan-400/50 bg-cyan-600/20 hover:bg-cyan-600/35 shadow-neon"
+                  data-toggle="ans1">Показать ответ</button>
+          <div id="ans1" class="hidden mt-3 p-4 rounded-xl bg-night/60 border border-cyan-500/20 text-slate-300">
+            Тепловой двигатель — устройство, преобразующее часть теплоты в механическую работу.
+            Виды: поршневые ДВС (бензиновый, дизельный), газовые и паровые турбины; по месту подвода теплоты —
+            двигатели внутреннего и внешнего сгорания.
+          </div>
+        </li>
+
+        <li>
+          <div class="text-slate-200">2) Каков принцип действия теплового двигателя?</div>
+          <button class="mt-2 px-4 py-2 rounded-xl border border-cyan-400/50 bg-cyan-600/20 hover:bg-cyan-600/35 shadow-neon"
+                  data-toggle="ans2">Показать ответ</button>
+          <div id="ans2" class="hidden mt-3 p-4 rounded-xl bg-night/60 border border-cyan-500/20 text-slate-300">
+            Рабочее тело получает теплоту \(Q_\text{подвед}\) от нагревателя, расширяется и совершает работу \(A\);
+            часть теплоты \(Q_\text{отв}\) отводится холодильнику. КПД: \( \eta = 1 - Q_\text{отв}/Q_\text{подвед} \).
+          </div>
+        </li>
+
+        <li>
+          <div class="text-slate-200">3) Какие процессы происходят в каждом такте двигателя внутреннего сгорания?</div>
+          <button class="mt-2 px-4 py-2 rounded-xl border border-cyan-400/50 bg-cyan-600/20 hover:bg-cyan-600/35 shadow-neon"
+                  data-toggle="ans3">Показать ответ</button>
+          <div id="ans3" class="hidden mt-3 p-4 rounded-xl bg-night/60 border border-cyan-500/20 text-slate-300">
+            1) Впуск — засасывание смеси; 2) Сжатие — повышение давления и температуры; 
+            3) Рабочий ход — воспламенение и расширение газов, получение работы; 
+            4) Выпуск — удаление отработавших газов.
+          </div>
+        </li>
+
+        <li>
+          <div class="text-slate-200">4) Какой вид тепловой машины получил широкое применение для производства электроэнергии?</div>
+          <button class="mt-2 px-4 py-2 rounded-xl border border-cyan-400/50 bg-cyan-600/20 hover:bg-cyan-600/35 shadow-neon"
+                  data-toggle="ans4">Показать ответ</button>
+          <div id="ans4" class="hidden mt-3 p-4 rounded-xl bg-night/60 border border-cyan-500/20 text-slate-300">
+            Паровые и газовые турбины (ПГУ) — благодаря высокой удельной мощности, возможности
+            непосредственного вращения ротора генератора и эффективному использовании теплоты топлива.
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <footer class="text-center text-slate-400 text-sm py-8">
+      © 2025. Конспект-урок. Учитель физики: Кунгозин Даулет Багдашұлы.
+    </footer>
+  </main>
+
+  <!-- ES6: логика кнопок раскрытия ответов -->
+  <script type="module">
+    document.querySelectorAll("button[data-toggle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-toggle");
+        const block = document.getElementById(id);
+        if (!block) return;
+        const opened = !block.classList.contains("hidden");
+        document.getElementById(id).classList.toggle("hidden");
+        btn.textContent = opened ? "Показать ответ" : "Скрыть ответ";
+      });
+    });
+  </script>
+</body>
+</html>
